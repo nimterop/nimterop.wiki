@@ -1,3 +1,6 @@
+goal: find a name mapping from C(C++ etc) decl to nim decl in a way that works reliably, eg wrt to edge cases like https://github.com/genotrance/nimterop/issues/42
+
+
 # proposal 1: depends on compiler change
 
 this would be 100% fixed by https://github.com/nim-lang/Nim/issues/8807, no weird edge cases, it would `just work`, all the time.
