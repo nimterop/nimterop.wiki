@@ -68,18 +68,31 @@ the breakages are SANE, ie CT error instead of silently doing wrong thing
 # proposal 3: also does not depend on compiler change ; uses `u` in place of `_`; no unicode
 TODO: @shashlick
 
-# proposal 4: use backticks for identifiers that clash because of problem1 or problem2
+# proposal 4: use backticks everywhere in nimterop; optional use of backticks for callers of nimterop wrappers
+C lib:
+```c
+void normal_fun()
+
+// rare case
+void fooBar_baz()
+void foobar_baz()
+```
+
+nimterop wrapper:
 ```nim
-proc `c_kernel`() = 
-  echo "ok2"
+proc `normal_fun`()
 
-# proc `c__kernel`() =  # NIM BUG: Error: invalid token: trailing underscore
-proc `c_c_kernel`() = 
-  echo "ok3"
+# rare case
+proc `fooBar_baz`()
+proc `foobar_baz`()
+```
 
-proc main()=
-  `c_kernel`()
-  # `c__kernel`()
-  `c_c_kernel`()
-main()
+code calling nimterop wrapper
+```nim
+normalFun() # or normal_fun or `normal_fun` works too but less recommended according to NEP1
+
+# rare case
+fooBar_baz # CT error
+`fooBar_baz`() # ok
+`foobar_baz`() #ok
 ```
