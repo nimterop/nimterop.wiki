@@ -4,6 +4,7 @@ goal: find a name mapping from C(C++ etc) decl to nim decl in a way that works r
 * https://nim-lang.github.io/Nim/nep1.html
 * https://github.com/genotrance/nimterop/issues/42
 * https://github.com/nim-lang/Nim/issues/8807
+* https://github.com/Syniurge/Calypso/issues/92
 
 
 # proposal 1: depends on compiler change
