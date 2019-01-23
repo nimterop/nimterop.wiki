@@ -15,11 +15,11 @@
 # in nimteroputils.nim  # imported by `toast` and, if user wants, by user written module that calls `nimterop.cCompiles`
 type Behavior = enum kError, kSkip
 
-type Renamer = object
+type Renamer = ref object
   inputRegex: string
   renameRegex: string
 
-type NimteropOption = object
+type NimteropOption = ref object
   filters: seq[string] # contains regexes to filter
   renamers: seq[Renamer] # contains regexes to rename
   onAmbiguous: Behavior # behavior when nimterop finds ambiguous decl (name clashes after style insensitivity rules)
@@ -54,7 +54,7 @@ cCompile("clib/src/*.c", nameMap=nameMap)
 
 ```nim
 proc getOpt(): NimteropOption =
-  result.renamers.add(Renamer(r"^_\w+$", "c0_$1"))
+  result.renamers.add(newRenamer(r"^_\w+$", "c0_$1"))
 
 cCompile("clib/src/*.c", option = getOpt())
 ```
