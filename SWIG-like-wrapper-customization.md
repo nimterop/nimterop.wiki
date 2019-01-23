@@ -1,5 +1,13 @@
-https://github.com/genotrance/nimterop/wiki/identifier-mapping-proposal#proposal-5-swig-like-approach-but-better
+## goal
+* solve naming issues like discussed in https://github.com/genotrance/nimterop/wiki/identifier-mapping-proposal in a user defined way
+* give user full control over what gets mapped
+* be completely optional (nimterop shd work wo it, eg for simple cases)
 
+## use cases
+* a user may want to just import a few decls that don't produce a large nim wrapper (pay-for-what-you-use)
+* a user may want to exclude some decl's that are un-needed and maybe harmful (eg would cause name clash w other libs)
+
+## proposal
 allow passing to nimterop a callback that allows custom renaming, custom mapping etc
 
 ```nim
