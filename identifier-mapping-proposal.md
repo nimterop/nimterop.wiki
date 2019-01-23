@@ -66,6 +66,9 @@ the breakages are SANE, ie CT error instead of silently doing wrong thing
   a higher level manual wrapper lib can give nicer aliases for these rare cases
 * still generate `_Kernel`, but using same unicode, eg: `çKernel`
 
+downsides:
+* may be annoying to type `ç`
+* doesn't handle problem3 (only problem1 and problem2)
 
 # proposal 3: also does not depend on compiler change ; uses `u` in place of `_`; no unicode
 TODO: @shashlick
