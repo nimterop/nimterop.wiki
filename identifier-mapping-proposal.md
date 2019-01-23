@@ -3,8 +3,6 @@ goal: find an automatic name mapping from C(C++ etc) decl to nim decl in a way t
 * problem2: wrt C/C++ symbol using a reserved nim keyword eg `proc` ; note : current approach for that is to gen w backtick
 * problem3: C defines `foobar` and `fooBar`
 
-note that a manual approach could be used too (using a swig like `i` file that specifies special cases) but that has drawbacks too (eg ppl need to agree on that interface file, etc)
-
 # links
 * https://nim-lang.github.io/Nim/nep1.html
 * https://github.com/genotrance/nimterop/issues/42
