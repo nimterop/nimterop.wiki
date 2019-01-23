@@ -54,7 +54,7 @@ cCompile("clib/src/*.c", nameMap=nameMap)
 
 ```nim
 proc getOpt(): NimteropOption =
-  result.renamers.add((r"^_\w+$", "c0_$1"))
+  result.renamers.add(Renamer(r"^_\w+$", "c0_$1"))
 
 cCompile("clib/src/*.c", option = getOpt())
 ```
