@@ -45,7 +45,10 @@ type NimteropOption = object
 * good workaround for https://github.com/genotrance/nimterop/issues/42
 * good workaround for https://github.com/genotrance/nimterop/issues/52
 * fixes https://github.com/genotrance/nimterop/issues/56
-  list of symbols can be defined either manually by user in the file that calls `nimterop.cCompile` or automatically using either https://github.com/nim-lang/Nim/pull/9560 (from top level symbols in a module, which could be another module) or locally, using a macro eg:
+* fixes https://github.com/genotrance/nimterop/issues/9
+
+## optional sugar utilities
+list of symbols can be defined either manually by user in the file that calls `nimterop.cCompile` or automatically using either https://github.com/nim-lang/Nim/pull/9560 (from top level symbols in a module, which could be another module) or locally, using a macro eg:
 ```nim
 import macros
 
