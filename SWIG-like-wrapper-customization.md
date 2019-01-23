@@ -8,24 +8,8 @@
 * a user may want to exclude some decl's that are un-needed and maybe harmful (eg would cause name clash w other libs)
 
 ## proposal
-allow passing to nimterop a callback that allows custom renaming, custom mapping etc
 
-```nim
-import nimterop/cimport
-proc nameMap(srcName: string): string =
-  if srcName.startsWith "_": result = "c_" & srcName
-  elif srcName == "fooBar_baz": result = "c0_fooBar_baz"
-  elif srcName == "foobar_baz": result = "c1_foobar_baz"
-  elif srcName.match(someRegex): result = "" # empty means don't map; we can use arbitrary user defined logic
-  else: result = srcName
-   
-cAddCallback(nameMap=nameMap)
-cCompile("clib/src/*.c")
-```
-
-
-
-## implementation details
+### customization via serialized `NimteropOption`
 in `proc getToast(fullpath: string, recurse: bool = false): string =`, instead of calling toast at CT, at CT we now recompile toast (with plugin proc serialized as string); caching avoids recompiling if it can be avoided; and then run the recompiled toast
 
 ```nim
@@ -40,6 +24,22 @@ type NimteropOption = object
 
 * `NimteropOption` gets serialized and passed to `toast` using either json (but disadvantage of lack of type safety, although we'd still get CT errors if calling `toast` at CT) or using `$`
 * `toast` deserializes using either https://nim-lang.org/docs/json.html#overview-unmarshalling (if json) or https://github.com/nim-lang/Nim/pull/10346 (if using `$`)
+
+### future extension
+allow passing to nimterop a callback that allows custom renaming, custom mapping etc
+
+```nim
+import nimterop/cimport
+proc nameMap(srcName: string): string =
+  if srcName.startsWith "_": result = "c_" & srcName
+  elif srcName == "fooBar_baz": result = "c0_fooBar_baz"
+  elif srcName == "foobar_baz": result = "c1_foobar_baz"
+  elif srcName.match(someRegex): result = "" # empty means don't map; we can use arbitrary user defined logic
+  else: result = srcName
+   
+cAddCallback(nameMap=nameMap)
+cCompile("clib/src/*.c")
+```
 
 ## solves
 * good workaround for https://github.com/genotrance/nimterop/issues/42
