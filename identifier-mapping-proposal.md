@@ -98,7 +98,8 @@ fooBar_baz() # CT error
 `foobar_baz`() #ok
 ```
 
-note: that one needs a compiler change, but probably less controversial than proposal 1 given that quotes can already use illegal (reserved) identifiers eg:
+note: that one needs a compiler change, ie, allowing style insensitivity when inside quotes;
+but probably less controversial than proposal 1 given that quotes can already use illegal (reserved) identifiers eg:
 ```nim
 proc `cast`()
 ```
