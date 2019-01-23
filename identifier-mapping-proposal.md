@@ -92,7 +92,7 @@ code calling nimterop wrapper
 normalFun() # or normal_fun or `normal_fun` works too but less recommended according to NEP1
 
 # rare case
-fooBar_baz # CT error
+fooBar_baz() # CT error
 `fooBar_baz`() # ok
 `foobar_baz`() #ok
 ```
