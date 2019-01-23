@@ -25,14 +25,5 @@ cCompile("clib/src/*.c")
 
 
 
-## using dlopen and compiled-on-the-fly
-```nim
-const nameMap = """
-proc nameMap(srcName: string): string =
-  if srcName.startsWith "_": result = "c_" & srcName
-  else: srcName
-"""
-cCompile("clib/src/*.c", nameMap = nameMap)
-```
-
-
+## implementation details
+in `proc getToast(fullpath: string, recurse: bool = false): string =`, instead of calling toast at CT, at CT we now recompile toast (with plugin proc serialized as string); caching avoids recompiling if it can be avoided; and then run the recompiled toast
