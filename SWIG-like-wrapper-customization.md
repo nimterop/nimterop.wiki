@@ -27,3 +27,12 @@ cCompile("clib/src/*.c")
 
 ## implementation details
 in `proc getToast(fullpath: string, recurse: bool = false): string =`, instead of calling toast at CT, at CT we now recompile toast (with plugin proc serialized as string); caching avoids recompiling if it can be avoided; and then run the recompiled toast
+
+
+```nim
+type NimteropOption = object
+  filters: seq[string] # contains regexes to filter
+  renamers: seq[string] # contains regexes to rename
+```
+
+
