@@ -70,8 +70,28 @@ downsides:
 * may be annoying to type `ç`
 * doesn't handle problem3 (only problem1 and problem2)
 
-# proposal 3: also does not depend on compiler change ; uses `u` in place of `_`; no unicode
-TODO: @shashlick
+# proposal 3: use a hash
+C lib:
+```c
+void normal_fun();
+
+// rare case
+void fooBar_baz();
+void foobar_baz();
+
+void _bar();
+```
+
+nimterop wrapper:
+```nim
+proc normal_fun()
+
+# rare case
+proc c7af1_fooBar_baz()
+proc c42b0_foobar_baz()
+
+void c0az2_bar()
+```
 
 # proposal 4: use backticks everywhere in nimterop; optional use of backticks for callers of nimterop wrappers
 
