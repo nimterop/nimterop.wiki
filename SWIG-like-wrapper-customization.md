@@ -14,9 +14,14 @@
 ```nim
 # in nimteroputils.nim  # imported by `toast` and, if user wants, by user written module that calls `nimterop.cCompiles`
 type Behavior = enum kError, kSkip
+
+type Renamer = object
+  inputRegex: string
+  renameRegex: string
+
 type NimteropOption = object
   filters: seq[string] # contains regexes to filter
-  renamers: seq[string] # contains regexes to rename
+  renamers: seq[Renamer] # contains regexes to rename
   onAmbiguous: Behavior # behavior when nimterop finds ambiguous decl (name clashes after style insensitivity rules)
   onUnrecognized: Behavior # behavior when nimterop finds smthg it can't parse
 ```
@@ -46,6 +51,14 @@ cCompile("clib/src/*.c", nameMap=nameMap)
 ## solves
 * good workaround for https://github.com/genotrance/nimterop/issues/42
 * good workaround for https://github.com/genotrance/nimterop/issues/52
+
+```nim
+proc getOpt(): NimteropOption =
+  result.renamers.add((r"^_\w+$", "c0_$1"))
+
+cCompile("clib/src/*.c", option = getOpt())
+```
+
 * fixes https://github.com/genotrance/nimterop/issues/56
 * fixes https://github.com/genotrance/nimterop/issues/9
 
