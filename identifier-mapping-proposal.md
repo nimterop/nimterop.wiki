@@ -57,7 +57,7 @@ typedef C_GLbyte = ...
 the breakages are SANE, ie CT error instead of silently doing wrong thing
 
 
-# proposal 2: does not depend on compiler change
+# proposal 2: does not depend on compiler change; use 1 special unicode character
 
 * map `GL_BYTE` to `GL_BYTE` ~~or `gL_BYTE` depending on whether it’s a type or not~~
 * if nimterop detects a name clash (RARE CASE!), use your favorite unicode char as replacement for `_` and ZERO other change from C decl, eg: `GLçBYTE` and `GLbyte`
