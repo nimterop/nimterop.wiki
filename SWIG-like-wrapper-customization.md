@@ -35,4 +35,27 @@ type NimteropOption = object
   renamers: seq[string] # contains regexes to rename
 ```
 
+* `NimteropOption` gets serialized and passed to `toast` using either json (but disadvantage of lack of type safety, although we'd still get CT errors if calling `toast` at CT) or using `$`
+* `toast` deserializes using either https://nim-lang.org/docs/json.html#overview-unmarshalling (if json) or https://github.com/nim-lang/Nim/pull/10346 (if using `$`)
 
+## solves
+* good workaround for https://github.com/genotrance/nimterop/issues/42
+* good workaround for https://github.com/genotrance/nimterop/issues/52
+* fixes https://github.com/genotrance/nimterop/issues/56
+  list of symbols can be defined either manually by user in the file that calls `nimterop.cCompile` or automatically using either https://github.com/nim-lang/Nim/pull/9560 (from top level symbols in a module, which could be another module) or locally, using a macro eg:
+```
+import macros
+
+macro listFuns(name: untyped, body): untyped =
+  var names: seq[string]
+  for a in body:
+    names.add $a[0]
+  result = quote do:
+    const `name` = `names`
+
+listFuns(foobar):
+  proc fun1(): int
+  proc fun2(): int
+
+doAssert foobar == @["fun1", "fun2"]
+```
