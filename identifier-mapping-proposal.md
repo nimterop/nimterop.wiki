@@ -139,6 +139,17 @@ but probably less controversial than proposal 1 given that quotes can already us
 proc `cast`()
 ```
 
-## proposal 5: SWIG-like approach, but better
+## proposal 5: Variant of proposal 4 - using a pragma to disable style insensitivity
+
+```nim
+fooBar_baz() {.styled.} # ok
+foobar_baz() {.styled.} #ok
+```
+
+Nimterop can use this only when it knows there's a conflict and force certain symbols to be style sensitive.
+
+## proposal 6: SWIG-like approach, but better
 
 see https://github.com/genotrance/nimterop/wiki/SWIG-like-wrapper-customization
+
+Effectively what c2nim does - make user fix what is inaccurate, missing or broken but not in C/C++ but from Nim.
