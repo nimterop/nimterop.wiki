@@ -28,11 +28,14 @@ cCompile("clib/src/*.c")
 ## implementation details
 in `proc getToast(fullpath: string, recurse: bool = false): string =`, instead of calling toast at CT, at CT we now recompile toast (with plugin proc serialized as string); caching avoids recompiling if it can be avoided; and then run the recompiled toast
 
-
 ```nim
+# in nimteroputils.nim  # imported by `toast` and, if user wants, by user written module that calls `nimterop.cCompiles`
+type Behavior = enum kError, kSkip
 type NimteropOption = object
   filters: seq[string] # contains regexes to filter
   renamers: seq[string] # contains regexes to rename
+  onAmbiguous: Behavior # behavior when nimterop finds ambiguous decl (name clashes after style insensitivity rules)
+  onUnrecognized: Behavior # behavior when nimterop finds smthg it can't parse
 ```
 
 * `NimteropOption` gets serialized and passed to `toast` using either json (but disadvantage of lack of type safety, although we'd still get CT errors if calling `toast` at CT) or using `$`
