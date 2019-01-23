@@ -35,6 +35,15 @@ cCompile("clib/src/*.c", option = getOpt())
 * `NimteropOption` gets serialized and passed to `toast` using either json (but disadvantage of lack of type safety, although we'd still get CT errors if calling `toast` at CT) or using `$`
 * `toast` deserializes using either https://nim-lang.org/docs/json.html#overview-unmarshalling (if json) or https://github.com/nim-lang/Nim/pull/10346 (if using `$`)
 
+### predefined default rules
+goal: default rules should be good enough to cover the 99% case; user customization shd always be there in case defaults don't work well for a lib
+
+
+* if symbol starts/ends w `_`, prepend w c_, eg: `bar_foo_` => `c_bar_foo`
+* ditto: `_bar_foo` => `c_bar_foo` (same; will very rarely clash causing user override )
+* if not, preserve as-is
+* in all cases, case/underscores r preservered as is except for leading/ending `_`
+
 ### future extension
 goal: allow passing to nimterop a nim callback that allows custom renaming, custom mapping etc
 
