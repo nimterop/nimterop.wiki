@@ -1,6 +1,6 @@
 goal: find a name mapping from C(C++ etc) decl to nim decl in a way that works reliably, eg:
 * wrt to edge cases like https://github.com/genotrance/nimterop/issues/42
-* wrt C/C++ symbol using a reserved nim keyword
+* wrt C/C++ symbol using a reserved nim keyword eg `proc` ; note : current approach for that is to gen w backtick
 
 # links
 * https://nim-lang.github.io/Nim/nep1.html
