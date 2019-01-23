@@ -64,7 +64,27 @@ the breakages are SANE, ie CT error instead of silently doing wrong thing
 * still generate `_Kernel`, but using same unicode, eg: `çKernel`
 
 
-# proposal 3: also does not depend on compiler change 
+# proposal 3: also does not depend on compiler change ; uses `u` in place of `_`; no unicode
 TODO: @shashlick
 
+# proposal 4: use backticks
+```
+proc çfun() = 
+  echo "ok1"
 
+proc `c_kernel`() = 
+  echo "ok2"
+
+# proc `c__kernel`() =  # NIM BUG: Error: invalid token: trailing underscore
+proc `c_c_kernel`() = 
+  echo "ok3"
+
+proc main()=
+  çfun()
+  `c_kernel`()
+  # `c__kernel`()
+  `c_c_kernel`()
+  discard
+
+main()
+```
