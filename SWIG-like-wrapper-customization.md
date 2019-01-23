@@ -32,6 +32,35 @@ proc getOpt(): NimteropOption =
 cCompile("clib/src/*.c", option = getOpt())
 ```
 
+Option for serializable data structure:
+
+```nim
+  Target = enum
+    all
+    constants
+    enumerations
+    procedures
+    typedefs
+
+  Matcher = object
+    search*: string
+    isregex*: bool
+    target*: Target
+
+  Replacer = object
+    search*: string
+    isregex*: bool
+    replace*: string
+    target*: Target
+
+  Options = object
+    prefix*: seq[Replacer]
+    suffix*: seq[Replacer]
+    filter*: seq[Matcher]
+    skip*: seq[Matcher]
+    rename*: seq[Replacer]
+```
+
 * `NimteropOption` gets serialized and passed to `toast` using either json (but disadvantage of lack of type safety, although we'd still get CT errors if calling `toast` at CT) or using `$`
 * `toast` deserializes using either https://nim-lang.org/docs/json.html#overview-unmarshalling (if json) or https://github.com/nim-lang/Nim/pull/10346 (if using `$`)
 
