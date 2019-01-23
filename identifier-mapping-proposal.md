@@ -69,6 +69,7 @@ the breakages are SANE, ie CT error instead of silently doing wrong thing
 TODO: @shashlick
 
 # proposal 4: use backticks everywhere in nimterop; optional use of backticks for callers of nimterop wrappers
+
 C lib:
 ```c
 void normal_fun()
@@ -95,4 +96,9 @@ normalFun() # or normal_fun or `normal_fun` works too but less recommended accor
 fooBar_baz() # CT error
 `fooBar_baz`() # ok
 `foobar_baz`() #ok
+```
+
+note: that one needs a compiler change, but probably less controversial than proposal 1 given that quotes can already use illegal (reserved) identifiers eg:
+```nim
+proc `cast`()
 ```
