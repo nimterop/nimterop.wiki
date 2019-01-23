@@ -69,9 +69,6 @@ TODO: @shashlick
 
 # proposal 4: use backticks for identifiers that clash because of problem1 or problem2
 ```nim
-proc çfun() = 
-  echo "ok1"
-
 proc `c_kernel`() = 
   echo "ok2"
 
@@ -80,11 +77,8 @@ proc `c_c_kernel`() =
   echo "ok3"
 
 proc main()=
-  çfun()
   `c_kernel`()
   # `c__kernel`()
   `c_c_kernel`()
-  discard
-
 main()
 ```
