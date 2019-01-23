@@ -8,8 +8,9 @@ goal: find an automatic name mapping from C(C++ etc) decl to nim decl in a way t
 * https://github.com/genotrance/nimterop/issues/42
 * https://github.com/nim-lang/Nim/issues/8807
 * https://github.com/Syniurge/Calypso/issues/92
+* http://www.swig.org/Doc1.3/SWIG.html#SWIG_nn47
 
-best approach IMO (@timotheecour): proposal 4
+best approach IMO (@timotheecour): proposal 4 (requires a compiler patch), but proposal 5 (SWIG-but-better) should be implemented regardless
 
 # proposal 1: depends on compiler change
 
