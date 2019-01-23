@@ -1,14 +1,15 @@
-goal: find a name mapping from C(C++ etc) decl to nim decl in a way that works reliably, eg:
+goal: find an automatic name mapping from C(C++ etc) decl to nim decl in a way that works reliably, eg:
 * problem1: wrt to edge cases like https://github.com/genotrance/nimterop/issues/42:  C defines `GL_BYTE` and `GLbyte`
 * problem2: wrt C/C++ symbol using a reserved nim keyword eg `proc` ; note : current approach for that is to gen w backtick
 * problem3: C defines `foobar` and `fooBar`
+
+note that a manual approach could be used too (using a swig like `i` file that specifies special cases) but that has drawbacks too (eg ppl need to agree on that interface file, etc)
 
 # links
 * https://nim-lang.github.io/Nim/nep1.html
 * https://github.com/genotrance/nimterop/issues/42
 * https://github.com/nim-lang/Nim/issues/8807
 * https://github.com/Syniurge/Calypso/issues/92
-
 
 best approach IMO (@timotheecour): proposal 4
 
@@ -71,6 +72,7 @@ downsides:
 * doesn't handle problem3 (only problem1 and problem2)
 
 # proposal 3: use a hash
+hash is computed from C decl
 C lib:
 ```c
 void normal_fun();
@@ -92,6 +94,9 @@ proc c42b0_foobar_baz()
 
 void c0az2_bar()
 ```
+mostly fwd compatible (would give sane CT errors)
+disadvantages:
+* ugly (but shd be rare)
 
 # proposal 4: use backticks everywhere in nimterop; optional use of backticks for callers of nimterop wrappers
 
