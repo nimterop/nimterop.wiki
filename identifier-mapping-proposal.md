@@ -1,0 +1,48 @@
+# proposal 1: depends on compiler change
+
+this would be 100% fixed by https://github.com/nim-lang/Nim/issues/8807, no weird edge cases, it would `just work`, all the time.
+
+Variants of that RFC would work too, eg using any other character in place of `_` to diable style sensitivity would be ok:
+## variant 1
+```nim
+typedef _GL_BYTE = ...
+typedef _GLbyte = ...
+```
+
+## variant 2
+with `ç` (easy to type or copy paste: ALT + C on OSX)
+```nim
+typedef çGL_BYTE = ...
+typedef çGLbyte = ...
+```
+
+## variant 3
+approach used in Calypso (D's closest cousin to nimterop)
+```nim
+typedef ℂGL_BYTE = ...
+typedef ℂGLbyte = ...
+```
+
+## variant 4
+approach similar to how nim stdlib does today: make a leading `c_` or `C_` disable style insensitivity:
+```nim
+proc c_myfun()
+proc c_my_fun()
+typedef C_GL_BYTE = ...
+typedef C_GLbyte = ...
+```
+
+## proposal
+(note: this works with any variant for what should the leading special symbol be, whether it's `_` or `c_` or `ç`)
+* nimgen would produce decls with leading `_` and preserve the exact C decl name
+* nim code using that decl can (and in most cases will) omit the `_` (and use it in any style insensitive way, eg: `Glbyte` or `Gl__b_Yte`), but it would give CT ERROR if doing 2 symbol clash
+* or in the rare cases where symbols can clash due to stlye unsensitivity, user prefix with `_` and style insensitivity is disabled => `_GL_BYTE`
+
+## example
+* day 1: opencv has `foo_bar` ; nimterop translates as `_foo_bar` ; nimterop wrapper user calls it as `fooBar` or `_foo_bar`(exact match if leading `_`)
+* day 2: opencv introduces a new `_fooBar`; now it gives a CT error for a nim user calling `fooBar` but not for `_foo_bar` ; the nim user can change this (rare!) CT error with: `_foo_bar` or `_fooBar`
+
+the breakages are SANE, ie CT error instead of silently doing wrong thing
+
+
+# proposal 2: does not depend on compiler change
