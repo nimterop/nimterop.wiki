@@ -148,7 +148,7 @@ proc nameMap(srcName: string): string =
   if srcName.startsWith "_": result = "c_" & srcName
   elif srcName == "fooBar_baz": result = "c0_fooBar_baz"
   elif srcName == "foobar_baz": result = "c1_foobar_baz"
-  elif srcName.match(someRegex): result = "" # skip symbols matching some regex
+  elif srcName.match(someRegex): result = "" # empty means don't map; we can use arbitrary user defined logic
   else: result = srcName
    
 cAddCallback(nameMap=nameMap)
