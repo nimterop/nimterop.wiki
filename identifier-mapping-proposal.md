@@ -10,6 +10,8 @@ goal: find a name mapping from C(C++ etc) decl to nim decl in a way that works r
 * https://github.com/Syniurge/Calypso/issues/92
 
 
+best approach IMO (@timotheecour): proposal 4
+
 # proposal 1: depends on compiler change
 
 this would be 100% fixed by https://github.com/nim-lang/Nim/issues/8807, no weird edge cases, it would `just work`, all the time.
