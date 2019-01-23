@@ -1,6 +1,6 @@
 goal: find a name mapping from C(C++ etc) decl to nim decl in a way that works reliably, eg:
-* wrt to edge cases like https://github.com/genotrance/nimterop/issues/42
-* wrt C/C++ symbol using a reserved nim keyword eg `proc` ; note : current approach for that is to gen w backtick
+* problem1: wrt to edge cases like https://github.com/genotrance/nimterop/issues/42
+* problem2: wrt C/C++ symbol using a reserved nim keyword eg `proc` ; note : current approach for that is to gen w backtick
 
 # links
 * https://nim-lang.github.io/Nim/nep1.html
@@ -67,8 +67,8 @@ the breakages are SANE, ie CT error instead of silently doing wrong thing
 # proposal 3: also does not depend on compiler change ; uses `u` in place of `_`; no unicode
 TODO: @shashlick
 
-# proposal 4: use backticks
-```
+# proposal 4: use backticks for identifiers that clash because of problem1 or problem2
+```nim
 proc çfun() = 
   echo "ok1"
 
