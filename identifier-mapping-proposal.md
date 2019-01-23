@@ -77,6 +77,8 @@ void normal_fun();
 // rare case
 void fooBar_baz();
 void foobar_baz();
+
+void _bar();
 ```
 
 nimterop wrapper:
@@ -86,6 +88,8 @@ proc `normal_fun`()
 # rare case
 proc `fooBar_baz`()
 proc `foobar_baz`()
+
+void `_bar`();
 ```
 
 code calling nimterop wrapper
@@ -96,6 +100,8 @@ normalFun() # or normal_fun or `normal_fun` works too but less recommended accor
 fooBar_baz() # CT error
 `fooBar_baz`() # ok
 `foobar_baz`() #ok
+
+`_bar`()  #ok
 ```
 
 note: that one needs a compiler change, ie, allowing style insensitivity when inside quotes;
