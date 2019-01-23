@@ -139,3 +139,20 @@ but probably less controversial than proposal 1 given that quotes can already us
 ```nim
 proc `cast`()
 ```
+
+## proposal 5: SWIG-like approach, but better
+
+allow passing to nimterop a callback that allows custom renaming:
+
+```nim
+import nimterop/cimport
+proc nameMap(srcName: string): string =
+  if srcName.startsWith "_": result = "c_" & srcName
+  elif srcName == "fooBar_baz": result = "c0_fooBar_baz"
+  elif srcName == "foobar_baz": result = "c1_foobar_baz"
+  else: result = srcName
+   
+cAddCallback(nameMap=nameMap)
+cCompile("clib/src/*.c")
+```
+
