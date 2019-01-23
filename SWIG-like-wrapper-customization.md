@@ -23,3 +23,16 @@ cAddCallback(nameMap=nameMap)
 cCompile("clib/src/*.c")
 ```
 
+
+
+## using dlopen and compiled-on-the-fly
+```nim
+const nameMap = """
+proc nameMap(srcName: string): string =
+  if srcName.startsWith "_": result = "c_" & srcName
+  else: srcName
+"""
+cCompile("clib/src/*.c", nameMap = nameMap)
+```
+
+
