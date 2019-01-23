@@ -10,7 +10,6 @@
 ## proposal
 
 ### customization via serialized `NimteropOption`
-in `proc getToast(fullpath: string, recurse: bool = false): string =`, instead of calling toast at CT, at CT we now recompile toast (with plugin proc serialized as string); caching avoids recompiling if it can be avoided; and then run the recompiled toast
 
 ```nim
 # in nimteroputils.nim  # imported by `toast` and, if user wants, by user written module that calls `nimterop.cCompiles`
@@ -26,7 +25,11 @@ type NimteropOption = object
 * `toast` deserializes using either https://nim-lang.org/docs/json.html#overview-unmarshalling (if json) or https://github.com/nim-lang/Nim/pull/10346 (if using `$`)
 
 ### future extension
-allow passing to nimterop a callback that allows custom renaming, custom mapping etc
+goal: allow passing to nimterop a nim callback that allows custom renaming, custom mapping etc
+
+implementation:
+
+in `proc getToast(fullpath: string, recurse: bool = false): string =`, instead of calling toast at CT, at CT we now recompile toast (with plugin proc serialized as string); caching avoids recompiling if it can be avoided; and then run the recompiled toast
 
 ```nim
 import nimterop/cimport
@@ -37,8 +40,7 @@ proc nameMap(srcName: string): string =
   elif srcName.match(someRegex): result = "" # empty means don't map; we can use arbitrary user defined logic
   else: result = srcName
    
-cAddCallback(nameMap=nameMap)
-cCompile("clib/src/*.c")
+cCompile("clib/src/*.c", nameMap=nameMap)
 ```
 
 ## solves
