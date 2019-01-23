@@ -72,11 +72,11 @@ TODO: @shashlick
 
 C lib:
 ```c
-void normal_fun()
+void normal_fun();
 
 // rare case
-void fooBar_baz()
-void foobar_baz()
+void fooBar_baz();
+void foobar_baz();
 ```
 
 nimterop wrapper:
