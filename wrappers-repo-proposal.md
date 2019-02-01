@@ -70,7 +70,7 @@ As in most things, adding 1 level of indirection makes this possible; this is ho
 * a single file `wrappers/formulas/soloud.nim` contains wrapper generators that support multi-version upstream libraries
 * user code doesn't import directly `import wrappers/formulas/soloud`; instead they import:
 ```
-import wrappers/soloud # points to generated code: wrappersRoot/build/wrappers/soloud (HEAD version)
-import wrappers/soloud_v2 # points to generated code: wrappersRoot/build/wrappers/soloud_v2 (version 2)
+import wrappers/soloud # points to generated code: wrappersRoot/build/wrappers/soloud (tracks upstream HEAD version of soloud)
+import wrappers/soloud_v2 # points to generated code: wrappersRoot/build/wrappers/soloud_v2 (tracks upstream version 2.X of soloud)
 ```
 
