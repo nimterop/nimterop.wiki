@@ -42,6 +42,7 @@ importForeign(url = "https://github.com/mongodb/mongo-c-driver", ...)
 * `wrappers`: repo that maintains a (growing) list of formulas
   * it is analog to https://github.com/Homebrew/homebrew-core/tree/master/Formula
   * it's hosted at https://github.com/nimterop/wrappers
+  * it depends on `nimterop`
 
 ## Usage for client nim code
 
