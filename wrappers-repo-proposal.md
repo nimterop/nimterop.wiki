@@ -1,4 +1,4 @@
-# design doc for https://github.com/nimterop/wrappers
+# design doc for nimterop/wrappers repos
 
 docs for this proposal updated regularly here: https://github.com/nimterop/wrappers
 
