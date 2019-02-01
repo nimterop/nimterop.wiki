@@ -1,0 +1,29 @@
+# design doc for https://github.com/nimterop/wrappers
+
+docs for this proposal updated regularly here: https://github.com/nimterop/wrappers
+
+## terminology:
+* library: a foreign library `foo` we want to wrap in nim; example: `<math.h>` (or `soloud`)
+* formula: a nim module containing instructions needed to wrap a library; example: https://github.com/nimterop/wrappers/blob/master/src/wrappers/math.nim
+  it's typically lightweight (eg < 20 lines for lots of formulas), and, if/when https://github.com/nimterop/nimterop/issues/68 is implemented, can be as simple as:
+  `import nimterop/cimport; importForeign(headers = "foo.h", additionalOptions...)`
+* `nimwrap`: a binary to manage formulas, analog to `brew` in homebrew-linguo, eg:
+  `nimwrap list`, `nimwrap search`, `nimwrap create`
+  Note: details on scope of `nimwrap` are still TBD; it's not intended as replacing `nimble`, but is complementary, dedicated for managing wrappers
+* `toast`: binary that translates foreign code to nim source code (eg: .h, .c, more can be added later)
+* `nimterop`: repo that handles all the logic to create a wrapper, including `toast`; it uses `tree-sitter` currently, later maybe can also use `libclang` or use `clang`
+  binary for more advanced C++ interop, if needed; it doesn't maintain any formulas/wrapped library except for a few intended for testing, but these are not intended to be used from outside
+* `wrappers`: repo that maintains a (growing) list of formulas; it is analog to https://github.com/Homebrew/homebrew-core/tree/master/Formula
+
+## Usage for client nim code
+
+client nim code (eg in a different nimble package `bar`) can use a formula as follows: 
+* in bar.nimble add `requires wrappers`
+* then any module inside `bar` pkg can just `import wrappers/foo` to import the thin wrapper for foreign library `foo`
+* this will automatically create a thin wrapper, including in some cases calling `git clone` for that foreign library sources, build foreign library etc.
+* this will be cached so heavy work (eg foreign library install, if needed) will be done only once or once per trigger (eg when `wrappers/foo` is updated)
+
+## proposal 2: cRequire
+TODO(genotrance): explain
+
+cRequire("soloud")
