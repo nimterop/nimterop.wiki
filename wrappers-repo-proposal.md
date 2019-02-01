@@ -54,7 +54,7 @@ client nim code (eg in a different nimble package `bar`) can use a formula as fo
 
 Note: adding `requires wrappers` in a nimble pkg will only cause `wrappers` repo to be cloned, but by itself none of the formulas will be expanded into wrappers (so it' won't pull in the dependencies for `foo` until a client code is compiled with a `import wrappers/foo` statement); each formula is independently expanded/installed into wrappers: it is a pay-for-what-you-use model.
 
-## versioning
+## versioning (TBD)
 
 TODO: this section needs more details and precision
 
