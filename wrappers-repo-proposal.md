@@ -65,5 +65,12 @@ brew -S llvm
 ==> Formulae
 llvm ✔                                    llvm@3.9 ✔                                llvm@4 ✔     
 ```
-* for multi-version formulas, versions for a library `foo` (eg: `HEAD`, `1.X`, `2.X`) are handled in a single module, eg: `wrappers/foo_versions.nim`, not meant to be directly imported by client code
+
+As in most things, adding 1 level of indirection makes this possible; this is how this could work:
+* a single file `wrappers/formulas/soloud.nim` contains wrapper generators that support multi-version upstream libraries
+* user code doesn't import directly `import wrappers/formulas/soloud`; instead they import:
+```
+import wrappers/soloud # points to generated code: wrappersRoot/build/wrappers/soloud (HEAD version)
+import wrappers/soloud_v2 # points to generated code: wrappersRoot/build/wrappers/soloud_v2 (version 2)
+```
 
