@@ -30,11 +30,15 @@ importForeign(url = "https://github.com/mongodb/mongo-c-driver", ...)
   `nimwrap list`, `nimwrap search`, `nimwrap create`
   Note: details on scope of `nimwrap` are still TBD; it's not intended as replacing `nimble`, but is complementary, dedicated for managing wrappers, helping create wrappers, detect when a new release of an upstream library `foo` is released, suggest a way to update formula etc (analog to `brew bump-formula-pr`), get info for a formula (including details about upstream library), etc. A lot of `brew` features are relevant here.
 * `toast`: binary that translates foreign code to nim source code (eg: .h, .c, more can be added later)
-* `nimterop`: repo that handles all the logic to create a wrapper given an input head/source file + command line options
-  it also provides other helpers to help write a formula using reusable components, eg `gitClone`
-  it includes `toast`; it uses `tree-sitter` currently, later maybe can also use `libclang` or use `clang` binary for more advanced C++ interop, if needed
-  it doesn't maintain any formulas/wrapped library except for a few intended for testing, but these are not intended to be used from outside
-* `wrappers`: repo that maintains a (growing) list of formulas; it is analog to https://github.com/Homebrew/homebrew-core/tree/master/Formula
+* `nimterop`: repo that handles all the logic/ building blocks / helpers to create a formula
+  * it's hosted at https://github.com/nimterop/nimterop
+  * it's analogous to https://github.com/Homebrew/brew
+  * it also provides other helpers to help write a formula using reusable components, eg `gitClone`
+  * it includes `toast`; it uses `tree-sitter` currently, later maybe can also use `libclang` or use `clang` binary for more advanced C++ interop, if needed
+  * it doesn't maintain any formulas/wrapped library except for a few intended for testing, but these are not intended to be used from outside
+* `wrappers`: repo that maintains a (growing) list of formulas
+  * it is analog to https://github.com/Homebrew/homebrew-core/tree/master/Formula
+  * it's hosted at https://github.com/nimterop/wrappers
 
 ## Usage for client nim code
 
