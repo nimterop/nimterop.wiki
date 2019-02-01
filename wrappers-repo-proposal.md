@@ -73,5 +73,5 @@ As in most things, adding 1 level of indirection makes this possible; this is ho
 import wrappers/soloud # points to generated code: wrappersRoot/build/wrappers/soloud (tracks upstream HEAD version of soloud)
 import wrappers/soloud_v2 # points to generated code: wrappersRoot/build/wrappers/soloud_v2 (tracks upstream version 2.X of soloud)
 ```
-* note: `wrappersRoot/build/` is not version controlled
+* note: `wrappersRoot/build/` is gitignore'd; only the formula is version controlled
 
