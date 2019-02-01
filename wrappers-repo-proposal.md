@@ -16,7 +16,7 @@ or take advantage of platform specific package managers:
 import nimterop/cimport
 # on OSX, will, if needed, call `brew install mongo-c-driver` in a customizable brew repo (user's default or a dedicated one)
 # we can customize whether to let the user install the library himself or use a best-effort strategy
-importForeign(headers = "mongo.h", {"osx": "mongo-c-driver", "linux": "mongo-c", ...} , linkFlags = "-lmongoc")
+importForeign(headers = "mongo.h", install = {"osx": "mongo-c-driver", "linux": "mongo-c", ...} , linkFlags = "-lmongoc")
 ```
 
 or use full customization written in pure nim, including running arbitrary shell commands, eg:
