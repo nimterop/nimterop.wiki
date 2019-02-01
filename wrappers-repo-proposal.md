@@ -3,7 +3,7 @@
 docs for this proposal updated regularly here: https://github.com/nimterop/wrappers
 
 ## terminology:
-* library: a foreign library `foo` we want to wrap in nim; example: `<math.h>` (or `soloud`)
+* library: a foreign library `foo` we want to wrap in nim; example: `<math.h>` or `soloud`
 * formula: a nim module containing instructions needed to wrap a library; example: https://github.com/nimterop/wrappers/blob/master/src/wrappers/math.nim
   it's typically lightweight (eg < 20 lines for lots of formulas), and, if/when https://github.com/nimterop/nimterop/issues/68 is implemented, can be as simple as:
   `import nimterop/cimport; importForeign(headers = "foo.h", additionalOptions...)`
