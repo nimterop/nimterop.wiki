@@ -23,7 +23,3 @@ client nim code (eg in a different nimble package `bar`) can use a formula as fo
 * this will automatically create a thin wrapper, including in some cases calling `git clone` for that foreign library sources, build foreign library etc.
 * this will be cached so heavy work (eg foreign library install, if needed) will be done only once or once per trigger (eg when `wrappers/foo` is updated)
 
-## proposal 2: cRequire
-TODO(genotrance): explain
-
-cRequire("soloud")
