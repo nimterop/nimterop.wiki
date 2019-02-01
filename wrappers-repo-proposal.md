@@ -6,7 +6,25 @@ docs for this proposal updated regularly here: https://github.com/nimterop/wrapp
 * library: a foreign library `foo` we want to wrap in nim; example: `<math.h>` or `soloud`
 * formula: a nim module containing instructions needed to wrap a library; example: https://github.com/nimterop/wrappers/blob/master/src/wrappers/math.nim
   it's typically lightweight (eg < 20 lines for lots of formulas), and, if/when https://github.com/nimterop/nimterop/issues/68 is implemented, can be as simple as:
-  `import nimterop/cimport; importForeign(headers = "foo.h", additionalOptions...)`
+
+```nim
+import nimterop/cimport
+importForeign(headers = "<math.h>", importStdPath = true, ...)
+```
+or take advantage of platform specific package managers:
+```nim
+import nimterop/cimport
+# on OSX, will, if needed, call `brew install mongo-c-driver` in a customizable brew repo (user's default or a dedicated one)
+importForeign(headers = "mongo.h", {"osx": "mongo-c-driver", "linux": "mongo-c", ...} , linkFlags = "-lmongoc")
+```
+
+or use full customization written in pure nim, including running arbitrary shell commands, eg:
+```nim
+import nimterop/cimport
+importForeign(url = "https://github.com/mongodb/mongo-c-driver", ...)
+# platform specific install steps goes here; eg `execShellCommand("cmake ...")`
+```
+
 * `nimwrap`: a binary to manage formulas, analog to `brew` in homebrew-linguo, eg:
   `nimwrap list`, `nimwrap search`, `nimwrap create`
   Note: details on scope of `nimwrap` are still TBD; it's not intended as replacing `nimble`, but is complementary, dedicated for managing wrappers
