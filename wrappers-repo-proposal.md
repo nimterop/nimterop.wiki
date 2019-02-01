@@ -48,3 +48,17 @@ client nim code (eg in a different nimble package `bar`) can use a formula as fo
 * this will automatically create a thin wrapper, including in some cases calling `git clone` for that foreign library sources, build foreign library etc.
 * this will be cached so heavy work (eg foreign library install, if needed) will be done only once or once per trigger (eg when `wrappers/foo` is updated)
 
+Note: adding `requires wrappers` in a nimble pkg will only cause `wrappers` repo to be cloned, but by itself none of the formulas will be expanded into wrappers (so it' won't pull in the dependencies for `foo` until a client code is compiled with a `import wrappers/foo` statement); each formula is independently expanded/installed into wrappers: it is a pay-for-what-you-use model.
+
+## versioning
+
+TODO: this section needs more details and precision
+
+* this is modeled in approximately the same way as homebrew:
+* a foreign library (eg llvm) can have multiple versions that can co-exist, eg:
+```
+brew -S llvm
+==> Formulae
+llvm ✔                                    llvm@3.9 ✔                                llvm@4 ✔     
+```
+* for multi-version formulas, versions for a library `foo` (eg: `HEAD`, `1.X`, `2.X`) are handled in a single module, eg: `wrappers/foo/wrapper.nim`
