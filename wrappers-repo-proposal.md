@@ -61,4 +61,5 @@ brew -S llvm
 ==> Formulae
 llvm ✔                                    llvm@3.9 ✔                                llvm@4 ✔     
 ```
-* for multi-version formulas, versions for a library `foo` (eg: `HEAD`, `1.X`, `2.X`) are handled in a single module, eg: `wrappers/foo/wrapper.nim`
+* for multi-version formulas, versions for a library `foo` (eg: `HEAD`, `1.X`, `2.X`) are handled in a single module, eg: `wrappers/foo_versions.nim`, not meant to be directly imported by client code
+
