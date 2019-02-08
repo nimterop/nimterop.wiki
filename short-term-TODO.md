@@ -1,4 +1,4 @@
-* (timothee)fix relativePathNaive
+* (timothee)fix relativePathNaive => https://github.com/nimterop/nimterop/pull/115
 * 
 
 ### Depending on when Nim fixes upstream
