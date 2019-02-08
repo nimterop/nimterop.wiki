@@ -1,4 +1,4 @@
-* (timothee)fix relativePathNative
+* (timothee)fix relativePathNaive
 * 
 
 ### Depending on when Nim fixes upstream
