@@ -5,8 +5,10 @@
 * add theindex.html to readme
 
 
-* (genotrance): is this still relevant?
+## genotrance:
+* is this still relevant?
   Interestingly, the tree-sitter functionality is [wrapped](https://github.com/genotrance/nimtreesitter) using c2nim and nimgen at this time
+* move https://github.com/genotrance/nimtreesitter to https://github.com/nimterop/nimtreesitter + update README link
 
 ### Depending on when Nim fixes upstream
 * Remove hack around duplicate files in cCompile
