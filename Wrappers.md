@@ -17,3 +17,4 @@ Following are known wrappers using nimterop and can be used as a reference for n
 * [nimsundials](https://github.com/HugoGranstrom/nimsundials)
 * [svdpi](https://github.com/kaushalmodi/nim-svdpi)
 * [SystemVerilog DPI-C](https://github.com/kaushalmodi/nim-systemverilog-dpic)
+* [nimterop tests](https://github.com/nimterop/nimterop) - math, PCRE, soloud
