@@ -3,7 +3,7 @@ Following are known wrappers using nimterop and can be used as a reference for n
 * [feud](https://github.com/genotrance/feud) - nng, scintilla
 * [kmod](https://github.com/alaviss/kmod)
 * [libsvm](https://github.com/genotrance/libsvm)
-* [nim-eggx](https://github.com/kaushalmodi/nim-eggx)
+* [nim-eggx](https://github.com/kaushalmodi/nim-eggx) - EGGX / ProCALL X11 Graphics library
 * [nim-isl](https://github.com/mratsim/nim-isl)
 * [nim-sqlite3-abi](https://github.com/arnetheduck/nim-sqlite3-abi)
 * [nimagemagick](https://github.com/zedeus/nimagemagick) - MagickCore, MagickWand
