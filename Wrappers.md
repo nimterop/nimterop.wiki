@@ -13,7 +13,6 @@ Following are known wrappers using nimterop and can be used as a reference for n
 * [rapid](https://github.com/liquid600pgm/rapid) - glfw, libsoundio, ogg, vorbis
 * [raynim](https://github.com/irskep/raynim) - raylib
 * [simpleot.nim](https://github.com/markspanbroek/simpleot.nim)
-* [nim-smenu](https://github.com/kaushalmodi/nim-smenu)
 * [nimsundials](https://github.com/HugoGranstrom/nimsundials)
 * [svdpi](https://github.com/kaushalmodi/nim-svdpi)
 * [SystemVerilog DPI-C](https://github.com/kaushalmodi/nim-systemverilog-dpic)
