@@ -17,3 +17,4 @@ Following are known wrappers using nimterop and can be used as a reference for n
 * [svdpi](https://github.com/kaushalmodi/nim-svdpi)
 * [SystemVerilog DPI-C](https://github.com/kaushalmodi/nim-systemverilog-dpic)
 * [nimterop tests](https://github.com/nimterop/nimterop) - math, PCRE, soloud
+* [libbpf](https://github.com/jasonk000/nimbpf) - load BCC / eBPF kernel programs
