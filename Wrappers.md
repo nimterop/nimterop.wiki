@@ -12,6 +12,7 @@ Following are known wrappers using nimterop and can be used as a reference for n
 * [nimgit2](https://github.com/genotrance/nimgit2)
 * [nimodpi](https://github.com/mikra01/nimodpi) - ODPI-C
 * [nimpcre](https://github.com/genotrance/nimpcre)
+* [nimssl](https://github.com/genotrance/nimssl)
 * [nimsundials](https://github.com/HugoGranstrom/nimsundials)
 * [nimterop tests](https://github.com/nimterop/nimterop) - math, PCRE, soloud
 * [quickjs4nim](https://github.com/ImVexed/quickjs4nim) - QuickJS
