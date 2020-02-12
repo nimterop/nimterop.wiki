@@ -11,6 +11,7 @@ Following are known wrappers using nimterop and can be used as a reference for n
 * [nimarchive](https://github.com/genotrance/nimarchive)
 * [nimedlib](https://github.com/sstadick/nimedlib)
 * [nimgit2](https://github.com/genotrance/nimgit2)
+* [nimgraphql](https://github.com/genotrance/nimgraphql)
 * [nimodpi](https://github.com/mikra01/nimodpi) - ODPI-C
 * [nimpcre](https://github.com/genotrance/nimpcre)
 * [nimssl](https://github.com/genotrance/nimssl)
