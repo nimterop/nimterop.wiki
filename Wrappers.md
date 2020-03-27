@@ -23,3 +23,4 @@ Following are known wrappers using nimterop and can be used as a reference for n
 * [simpleot.nim](https://github.com/markspanbroek/simpleot.nim)
 * [svdpi](https://github.com/kaushalmodi/nim-svdpi)
 * [SystemVerilog DPI-C](https://github.com/kaushalmodi/nim-systemverilog-dpic)
+* [libvlc](https://github.com/Yardanico/nim-libvlc) - use VLC as a library
