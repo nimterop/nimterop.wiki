@@ -9,6 +9,7 @@ Following are known wrappers using nimterop and can be used as a reference for n
 * [nim-sqlite3-abi](https://github.com/arnetheduck/nim-sqlite3-abi)
 * [nimagemagick](https://github.com/zedeus/nimagemagick) - MagickCore, MagickWand
 * [nimarchive](https://github.com/genotrance/nimarchive)
+* [nimbass](https://github.com/genotrance/nimbass/tree/nimterop)
 * [nimedlib](https://github.com/sstadick/nimedlib)
 * [nimgit2](https://github.com/genotrance/nimgit2)
 * [nimgraphql](https://github.com/genotrance/nimgraphql)
