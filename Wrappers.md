@@ -6,6 +6,7 @@ Following are known wrappers using nimterop and can be used as a reference for n
 * [libsvm](https://github.com/genotrance/libsvm)
 * [nim-eggx](https://github.com/kaushalmodi/nim-eggx) - EGGX / ProCALL X11 Graphics library
 * [nim-isl](https://github.com/mratsim/nim-isl)
+* [nim-sdl2](https://github.com/jyapayne/nim-sdl2)
 * [nim-sqlite3-abi](https://github.com/arnetheduck/nim-sqlite3-abi)
 * [nimagemagick](https://github.com/zedeus/nimagemagick) - MagickCore, MagickWand
 * [nimarchive](https://github.com/genotrance/nimarchive)
