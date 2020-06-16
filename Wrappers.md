@@ -2,7 +2,6 @@ Following are known wrappers using nimterop and can be used as a reference for n
 
 * [feud](https://github.com/genotrance/feud) - nng, scintilla
 * [kmod](https://github.com/alaviss/kmod)
-* [libbpf](https://github.com/jasonk000/nimbpf) - load BCC / eBPF kernel programs
 * [libsvm](https://github.com/genotrance/libsvm)
 * [nim-eggx](https://github.com/kaushalmodi/nim-eggx) - EGGX / ProCALL X11 Graphics library
 * [nim-isl](https://github.com/mratsim/nim-isl)
