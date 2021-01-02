@@ -25,3 +25,6 @@ Following are known wrappers using nimterop and can be used as a reference for n
 * [svdpi](https://github.com/kaushalmodi/nim-svdpi)
 * [SystemVerilog DPI-C](https://github.com/kaushalmodi/nim-systemverilog-dpic)
 * [libvlc](https://github.com/Yardanico/nim-libvlc) - use VLC as a library
+* [nestegg](https://github.com/capocasa/nim-nestegg) - Portable webm demultiplexer
+* [dav1d](https://github.com/capocasa/nim-dav1d) - Portable fast AV1 video decoder
+* [opus](https://github.com/capocasa/nim-opus) - Ogg opus audio decoder
